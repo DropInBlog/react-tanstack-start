@@ -71,7 +71,7 @@ For them to render, your root route (`src/routes/__root.tsx`) must render
 `<body>`:
 
 ```tsx
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router';
+import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router';
 
 export const Route = createRootRoute({
   component: () => (

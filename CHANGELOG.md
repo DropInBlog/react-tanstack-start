@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.1
+
+### Fixed
+
+- The README's `__root.tsx` example rendered `<Outlet />` without importing it.
+
+### Changed
+
+- Builds and tests now run against `@dropinblog/react-core` 1.2.1, the latest.
+  The peer range stays `^1.2.0`, so existing installs need no change.
+
 ## 1.2.0
 
 ### Added

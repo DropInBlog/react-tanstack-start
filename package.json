@@ -1,6 +1,6 @@
 {
   "name": "@dropinblog/react-tanstack-start",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "TanStack Start adapter for @dropinblog/react-core with server-side rendering support",
   "publishConfig": {
     "access": "public"
@@ -59,7 +59,7 @@
     "fs-extra": "^11.2.0"
   },
   "devDependencies": {
-    "@dropinblog/react-core": "^1.2.0",
+    "@dropinblog/react-core": "^1.2.1",
     "@tanstack/react-router": "^1.170.0",
     "@types/fs-extra": "^11.0.0",
     "@types/node": "^20.0.0",
