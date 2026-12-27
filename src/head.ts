@@ -72,6 +72,16 @@ export function getHeadOptions(props: HeadOptionsProps): HeadOptions {
         return;
       }
 
+      // The search script attaches to the search dialog and never runs again, so
+      // it waits for the first page that has one. Single posts don't.
+      if (
+        attributes.src &&
+        attributes.src === data.head_data?.js_search &&
+        !data.body_html?.includes('dib-search-dialog')
+      ) {
+        return;
+      }
+
       // External scripts (e.g. proxy.js) carry a src; coerce boolean attributes.
       if (attributes.src) {
         const script: TanStackScriptDescriptor = {};

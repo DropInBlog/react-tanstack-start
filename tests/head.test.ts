@@ -53,4 +53,18 @@ describe('getHeadOptions', () => {
     const jsonLd = head.scripts?.find((s) => s.type === 'application/ld+json');
     expect(jsonLd?.children).toContain('schema.org');
   });
+
+  it('includes the search script only on pages with the search dialog', () => {
+    const js_search = 'https://io.dropinblog.com/search.js';
+    const sources = (body_html: string) =>
+      getHeadOptions({
+        data: { ...sample, body_html, head_data: { ...sample.head_data, js_search } },
+      }).scripts?.flatMap((s) => s.src ?? []);
+
+    expect(sources('<article>post</article>')).toEqual(['https://io.dropinblog.com/proxy.js']);
+    expect(sources('<dialog id="dib-search-dialog"></dialog>')).toEqual([
+      'https://io.dropinblog.com/proxy.js',
+      js_search,
+    ]);
+  });
 });

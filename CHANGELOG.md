@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.2
+
+### Fixed
+
+- Search did not open when a visitor landed on a post and then clicked through to
+  the blog. The search script now loads on the first page that has the search box.
+
+### Changed
+
+- Requires `@dropinblog/react-core` 1.2.2, which loads blog search and keeps the
+  menu and search working after a visitor leaves the blog and comes back.
+
+Updating both packages is enough. You don't need to run the installer again.
+
 ## 1.2.1
 
 ### Fixed
