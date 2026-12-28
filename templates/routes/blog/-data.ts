@@ -20,8 +20,12 @@ import { resolveBlogData } from '@dropinblog/react-tanstack-start';
  * Note: @tanstack/react-start 1.169+ names the input method `.validator(...)`;
  * 1.168.x named it `.inputValidator(...)`. The installer picks the right one for
  * your installed version. If you upgrade across 1.169.0, rename it here.
+ *
+ * `strict.output` is off because the post's JSON-LD schema is typed as
+ * `Record<string, unknown>`, which TanStack's type check for serializable
+ * results rejects. The payload is parsed JSON, so it always serializes.
  */
-export const fetchBlogData = createServerFn({ method: 'GET' })
+export const fetchBlogData = createServerFn({ method: 'GET', strict: { output: false } })
   .validator((input: { splat: string; preview?: string }) => input)
   .handler(({ data }) => {
     const origin = new URL(getRequestUrl()).origin;

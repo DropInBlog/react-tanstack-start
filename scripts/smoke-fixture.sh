@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installs the packed package into a fresh TanStack Start fixture app on the given
 # @tanstack/react-start version, checks which server-function input method the
-# installer chose, then boots the dev server and requests /blog.
+# installer chose, then boots the dev server, requests /blog and type-checks the app.
 #
 #   scripts/smoke-fixture.sh <react-start-version> <expected-method>
 #   scripts/smoke-fixture.sh 1.168.61 inputValidator
@@ -30,7 +30,8 @@ EOF
 router="$(npm view "@tanstack/react-start@$version" 'dependencies.@tanstack/react-router')"
 npm install --no-audit --no-fund --loglevel=error \
   "@tanstack/react-start@$version" "@tanstack/react-router@$router" react@19 react-dom@19 \
-  vite @vitejs/plugin-react @dropinblog/react-core "../$tarball"
+  vite @vitejs/plugin-react @dropinblog/react-core "../$tarball" \
+  typescript @types/react@19 @types/react-dom@19
 
 installed="$(node -p "require('./node_modules/@tanstack/react-start/package.json').version")"
 echo "Fixture uses @tanstack/react-start $installed"
@@ -73,6 +74,12 @@ elif grep -q 'DROPINBLOG_BLOG_ID environment variable is required' "$app/blog.ht
 else
   echo "FAIL: /blog did not reach the server function"
   tail -30 "$app/dev.log"
+  exit 1
+fi
+
+# The dev server has generated src/routeTree.gen.ts, which the route types need.
+if ! ./node_modules/.bin/tsc --noEmit; then
+  echo "FAIL: the installed routes do not type-check"
   exit 1
 fi
 echo "OK"
